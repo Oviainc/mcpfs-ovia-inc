@@ -1,3 +1,34 @@
+## Ovia Inc — mcpfs fork
+
+This repository is a fork of [openai/mcpfs](https://github.com/openai/mcpfs), held in the Ovia Inc collection as a reference. Modifications by Ovia Inc: this header (Ovia section, Story, and evaluation note), added December 2026. Upstream code and content are otherwise unchanged from the fork point, except where a later commit says so. All credit for the project belongs to the upstream authors and contributors; the licence is Apache-2.0, as recorded in the upstream repository.
+
+OVIA is a studio and a lab that designs, builds and runs technology for anyone, in any domain: systems that answer, learn, create, immerse, secure and last, all of it managed end to end. This fork sits on the agent tooling shelf of that work, as the reference for exposing MCP servers through a filesystem.
+
+### What this is
+
+mcpfs exposes one or more MCP servers as a read-only filesystem. The upstream README describes mounting it locally with Linux FUSE or serving it to a Linux guest over vhost-user virtio-fs, opening resource and skill files with normal Unix tools, and running each mounted tool as a shell command with named options or JSON input. The upstream README states plainly that mcpfs is a developer demo and is not production ready, and that it should only be used with MCP servers the operator trusts; this header repeats that caution in full. The build produces three Rust binaries: the FUSE mount, the virtio-fs VM backend, and the guest helper.
+
+### Story
+
+Agent work keeps returning to one interface question: how does a tool built for a model become something an operator, a script and a shell can all inspect in the same way. The filesystem is the oldest answer to that question, and mcpfs applies it to MCP directly, turning tools, resources and skills into files and commands that ordinary Unix tools can read and run. We forked openai/mcpfs in December 2026 to hold that reference in the collection, beside the MCP toolbox and browser MCP forks, as the pattern book for filesystem shaped agent tooling: merged namespaces when several servers are mounted, name handling when tools collide, and the trust boundary that comes with mounting a server catalog at once. The code stays upstream work under Apache-2.0; the fork claims nothing beyond curation, study and reference use, and the upstream not production ready caution stands.
+
+### What we evaluate
+
+- The filesystem mapping for MCP tools, resources and skills, and how legible it stays with several servers mounted.
+- The merged namespace and collision naming, as context engineering for tool catalogs.
+- The FUSE and virtio-fs shapes for local and guest use.
+- The trust and startup behaviour the upstream README warns about, in practice.
+
+### Version française — section Ovia
+
+Ce dépôt est un fork de [openai/mcpfs](https://github.com/openai/mcpfs), conservé dans la collection Ovia Inc comme référence. Modifications par Ovia Inc : cet en-tête, ajouté en décembre 2026. Le code et le contenu en amont sont par ailleurs inchangés par rapport au point de fork. Tout le crédit du projet revient aux auteurs et contributeurs en amont; la licence est Apache-2.0, telle qu'enregistrée dans le dépôt en amont. Le README en amont précise que mcpfs est une démonstration pour développeurs, qu'elle n'est pas prête pour la production et qu'elle ne doit être utilisée qu'avec des serveurs MCP de confiance; nous répétons cette mise en garde. Nous conservons mcpfs, qui expose des serveurs MCP comme un système de fichiers en lecture seule, comme référence d'outillage d'agent : outils, ressources et compétences ouverts avec les outils Unix ordinaires, étudiés comme patrons pour les interfaces d'agents que nous exploitons.
+
+### Versión en español — sección Ovia
+
+Este repositorio es un fork de [openai/mcpfs](https://github.com/openai/mcpfs), conservado en la colección de Ovia Inc como referencia. Modificaciones de Ovia Inc: este encabezado, añadido en diciembre de 2026. El código y el contenido originales permanecen por lo demás sin cambios desde el punto de fork. Todo el crédito del proyecto corresponde a los autores y colaboradores originales; la licencia es Apache-2.0, según consta en el repositorio original. El README original indica que mcpfs es una demostración para desarrolladores, que no está lista para producción y que solo debe usarse con servidores MCP de confianza; repetimos esa advertencia. Conservamos mcpfs, que expone servidores MCP como un sistema de archivos de solo lectura, como referencia de herramientas para agentes: herramientas, recursos y habilidades abiertos con las herramientas Unix habituales, estudiados como patrones para las interfaces de agentes que operamos.
+
+---
+
 # mcpfs
 
 Expose one or more MCP servers as a read-only filesystem. Mount it locally with Linux FUSE or serve it to a Linux guest over vhost-user virtio-fs. Open resource and skill files with normal Unix tools. Run each mounted tool as a shell command with named options or JSON input.
@@ -80,7 +111,7 @@ Install the `mcpfs` binary and Bash inside the Linux guest for executable tool a
 ```bash
 socket="$XDG_RUNTIME_DIR/mcpfs.sock"
 target/release/mcpfs-virtiofs \
-  --guest-helper /usr/local/bin/mcpfs --uid 1000 --gid 1000 \
+--guest-helper /usr/local/bin/mcpfs --uid 1000 --gid 1000 \
   https://developers.openai.com/mcp "$socket"
 ```
 
