@@ -1,3 +1,5 @@
+Picture note: this repository ships no screenshot, banner or logo of its own in its README (the upstream README carries text and code examples only), so no picture is added here rather than an invented one.
+
 ## Ovia Inc — mcpfs fork
 
 This repository is a fork of [openai/mcpfs](https://github.com/openai/mcpfs), held in the Ovia Inc collection as a reference. Modifications by Ovia Inc: this header (Ovia section, Story, and evaluation note), added December 2026. Upstream code and content are otherwise unchanged from the fork point, except where a later commit says so. All credit for the project belongs to the upstream authors and contributors; the licence is Apache-2.0, as recorded in the upstream repository.
@@ -111,7 +113,7 @@ Install the `mcpfs` binary and Bash inside the Linux guest for executable tool a
 ```bash
 socket="$XDG_RUNTIME_DIR/mcpfs.sock"
 target/release/mcpfs-virtiofs \
---guest-helper /usr/local/bin/mcpfs --uid 1000 --gid 1000 \
+  --guest-helper /usr/local/bin/mcpfs --uid 1000 --gid 1000 \
   https://developers.openai.com/mcp "$socket"
 ```
 
